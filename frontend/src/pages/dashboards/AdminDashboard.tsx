@@ -544,7 +544,7 @@ export default function AdminDashboard() {
 
               <div>
                 <div className="h1">Админ-панель</div>
-                <div className="muted">Книги, аналитика эффективности литературного образования и управление профилями.</div>
+                <div className="muted">Каталог книг, аналитика и управление пользователями.</div>
               </div>
             </div>
 
@@ -576,25 +576,33 @@ export default function AdminDashboard() {
 
           {tab === "books" && (
             <>
-              <div className="panel" style={{ marginTop: 14 }}>
-                <div className="panelTitle">Публикация</div>
-
-                <div className="actions">
-                  <button className="actionBtn" type="button" onClick={() => void rebuild()} disabled={isBusy}>
-                    <div className="actionTitle">Пересчитать концепты</div>
-                    <div className="actionHint">Сформировать works.json</div>
-                  </button>
-
-                  <button className="actionBtn" type="button" onClick={() => void importNeo4j()} disabled={isBusy}>
-                    <div className="actionTitle">Импорт в Neo4j</div>
-                    <div className="actionHint">Залить works.json в граф</div>
-                  </button>
-
-                  <button className="actionBtn actionPrimary" type="button" onClick={() => void publishAll()} disabled={isBusy}>
-                    <div className="actionTitle">Опубликовать</div>
-                    <div className="actionHint">Пересчитать и импортировать</div>
+              <div className="panel adminPublishPanel" style={{ marginTop: 14 }}>
+                <div className="panelTop">
+                  <div>
+                    <div className="panelTitle">Обновление каталога</div>
+                    <div className="muted" style={{ marginTop: 6 }}>
+                      После изменений книг опубликуйте каталог, чтобы рекомендации использовали актуальные данные.
+                    </div>
+                  </div>
+                  <button className="primaryBtn publishBtn" type="button" onClick={() => void publishAll()} disabled={isBusy}>
+                    Опубликовать изменения
                   </button>
                 </div>
+
+                <details className="serviceDetails">
+                  <summary>Дополнительные действия</summary>
+                  <div className="actions">
+                    <button className="actionBtn" type="button" onClick={() => void rebuild()} disabled={isBusy}>
+                      <div className="actionTitle">Пересчитать смысловые метки</div>
+                      <div className="actionHint">Подготовить данные каталога</div>
+                    </button>
+
+                    <button className="actionBtn" type="button" onClick={() => void importNeo4j()} disabled={isBusy}>
+                      <div className="actionTitle">Обновить связи книг и тем</div>
+                      <div className="actionHint">Обновить граф рекомендаций</div>
+                    </button>
+                  </div>
+                </details>
               </div>
 
               <div className="panel" style={{ marginTop: 14 }}>
@@ -718,7 +726,7 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="note">
-                  После добавления или редактирования книги нажми <b>Опубликовать</b>,тогда концепты пересчитаются и книга обновится в графе и рекомендациях.
+                  После добавления или редактирования книги нажмите <b>«Опубликовать изменения»</b>, чтобы новая версия использовалась в рекомендациях.
                 </div>
               </div>
 

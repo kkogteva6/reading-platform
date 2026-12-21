@@ -26,23 +26,36 @@ def is_age_compatible(reader_age: str, work_age: str) -> bool:
 
 
 def compute_gaps(profile: ReaderProfile, target: Dict[str, float]) -> List[Dict[str, Any]]:
+    # Инициализация пустого списка для хранения выявленных отклонений
     gaps: List[Dict[str, Any]] = []
+    # Получение множества всех концептов: объединяем ключи целевого и текущего профилей
     all_keys = set(target.keys()) | set(profile.concepts.keys())
+   
+    # Проходим по каждому концепту
     for key in all_keys:
+        # Получаем целевое значение для концепта (по умолчанию 0.0)
         target_value = float(target.get(key, 0.0))
+        # Получаем текущее значение концепта у пользователя (по умолчанию 0.0)
         current_value = float(profile.concepts.get(key, 0.0))
+        
+        # Вычисляем разность: дефицит = целевое - текущее 
         gap = target_value - current_value
+        # Отсеиваем микроскопические значения, возникающие из-за машинных погрешностей вычислений
         if abs(gap) < 1e-9:
             continue
+        
+        # Добавляем рассчитанные данные по концепту в итоговый список
         gaps.append(
             {
-                "concept": key,
-                "target": target_value,
-                "current": current_value,
-                "gap": gap,
+                "concept": key, # Название концепта
+                "target": target_value, # Эталонный показатель
+                "current": current_value, # Реальный показатель читателя
+                "gap": gap, # Величина отклонения
+                # Определение направления: below - ниже нормы, above - выше нормы
                 "direction": "below" if gap > 0 else "above",
             }
         )
+    # Возвращаем полный список проанализированных отклонений
     return gaps
 
 
@@ -71,8 +84,10 @@ def work_score_by_gaps_with_explain(
     for gap_item in gaps:
         gap = float(gap_item["gap"])
 
+        # В режиме коррекции учитываем только слабовыраженные концепты
         if mode == "correction" and gap <= 0:
             continue
+        # В режиме углубления работаем с сильными сторонами
         if mode == "deepening" and gap >= 0:
             continue
 
@@ -81,8 +96,10 @@ def work_score_by_gaps_with_explain(
         current = float(gap_item["current"])
         direction: Literal["below", "above"] = gap_item["direction"]
 
+        # Коэффициент ослабления влияния для режима углубления
         deepening_factor = 0.45
 
+        # Проверяем, насколько концепт выражен в самом произведении
         for concept_name, effective_weight, via in iter_concept_weights_for_work(core, work):
             if effective_weight <= 0:
                 continue

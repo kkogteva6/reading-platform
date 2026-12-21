@@ -226,7 +226,7 @@ export default function TeacherStudent() {
               <div>
                 <div className="h1">Карточка ученика</div>
                 <div className="muted">
-                  Профиль, дефициты, рекомендации и история активности.
+                  Профиль, темы для развития, рекомендации и история активности.
                 </div>
               </div>
             </div>
@@ -274,7 +274,7 @@ export default function TeacherStudent() {
                 <div className="miniValue">{profile?.age ?? "—"}</div>
               </div>
               <div className="miniCard">
-                <div className="miniTitle">Концептов</div>
+                <div className="miniTitle">Тем профиля</div>
                 <div className="miniValue">{profileConceptCount}</div>
               </div>
               <div className="miniCard">
@@ -285,7 +285,7 @@ export default function TeacherStudent() {
           </div>
 
           <div className="statsGrid">
-            <StatCard title="Дефицитов" value={gaps.filter((g) => g.direction === "below").length} />
+            <StatCard title="Тем для развития" value={gaps.filter((g) => g.direction === "below").length} />
             <StatCard title="Сильных сторон" value={gaps.filter((g) => g.direction === "above").length} />
             <StatCard title="Рекомендаций" value={recs.length} />
             <StatCard title="Событий профиля" value={history.length} />

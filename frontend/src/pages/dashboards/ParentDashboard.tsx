@@ -106,7 +106,6 @@ export default function ParentDashboard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const parentEmail = user?.email ?? "—";
 
   const [tab, setTab] = useState<TabKey>("children");
 
@@ -384,7 +383,7 @@ export default function ParentDashboard() {
           <div className="headerRow">
             <div className="brandBlock">
               <div className="h1">Кабинет родителя</div>
-              <div className="muted">Родитель • {parentEmail}</div>
+              <div className="muted">Следите за чтением ребёнка и его прогрессом.</div>
             </div>
 
             <button className="btn" onClick={onLogout} type="button">
@@ -394,60 +393,62 @@ export default function ParentDashboard() {
 
           <div className="topBar">
             <div className="topBarLeft">
-              <div className="labelSmall">Добавить ребёнка</div>
-
-              <div className="formGrid" style={{ marginTop: 10 }}>
-                <label className="field">
-                  <span>Email / reader_id</span>
-                  <input
-                    value={newChildId}
-                    onChange={(e) => setNewChildId(e.target.value)}
-                    placeholder="student@test.ru"
-                  />
-                </label>
-
-                <label className="field">
-                  <span>Имя ребёнка</span>
-                  <input
-                    value={newChildName}
-                    onChange={(e) => setNewChildName(e.target.value)}
-                    placeholder="Иван"
-                  />
-                </label>
-
-                <label className="field">
-                  <span>Класс</span>
-                  <input
-                    value={newChildClass}
-                    onChange={(e) => setNewChildClass(e.target.value)}
-                    placeholder="7Б"
-                  />
-                </label>
-              </div>
-
-              <div className="row" style={{ marginTop: 12 }}>
-                <button className="primaryBtn" type="button" onClick={() => void addChild()}>
-                  Добавить
+              <div className="row parentQuickActions">
+                <button
+                  className="primaryBtn"
+                  type="button"
+                  onClick={() => void refresh()}
+                  disabled={!cid || anyLoading}
+                >
+                  Обновить данные ребёнка
                 </button>
-
                 <button
                   className="btn"
                   type="button"
                   onClick={() => void loadChildren()}
                   disabled={childrenLoading}
                 >
-                  Обновить детей
-                </button>
-
-                <button
-                  className="btn"
-                  type="button"
-                  onClick={() => void refresh()}
-                  disabled={!cid || anyLoading}
-                >
-                  Обновить данные
+                  Обновить список
                 </button>
               </div>
+
+              <details className="parentAddDetails">
+                <summary>Добавить ребёнка</summary>
+                <div className="formGrid" style={{ marginTop: 12 }}>
+                  <label className="field">
+                    <span>Email ребёнка</span>
+                    <input
+                      value={newChildId}
+                      onChange={(e) => setNewChildId(e.target.value)}
+                      placeholder="student@example.com"
+                    />
+                  </label>
+
+                  <label className="field">
+                    <span>Имя ребёнка</span>
+                    <input
+                      value={newChildName}
+                      onChange={(e) => setNewChildName(e.target.value)}
+                      placeholder="Иван"
+                    />
+                  </label>
+
+                  <label className="field">
+                    <span>Класс</span>
+                    <input
+                      value={newChildClass}
+                      onChange={(e) => setNewChildClass(e.target.value)}
+                      placeholder="7Б"
+                    />
+                  </label>
+                </div>
+
+                <div className="row" style={{ marginTop: 12 }}>
+                  <button className="primaryBtn" type="button" onClick={() => void addChild()}>
+                    Добавить ребёнка
+                  </button>
+                </div>
+              </details>
 
               {childrenError && <div className="error">{childrenError}</div>}
             </div>
@@ -471,21 +472,21 @@ export default function ParentDashboard() {
               onClick={() => setTab("overview")}
               type="button"
             >
-              Аналитика
+              Прогресс
             </button>
             <button
               className={`tabBtn ${tab === "texts" ? "tabBtnActive" : ""}`}
               onClick={() => setTab("texts")}
               type="button"
             >
-              Тексты
+              Активность
             </button>
             <button
               className={`tabBtn ${tab === "support" ? "tabBtnActive" : ""}`}
               onClick={() => setTab("support")}
               type="button"
             >
-              Советы
+              Как поддержать
             </button>
           </div>
 
@@ -498,7 +499,7 @@ export default function ParentDashboard() {
               ) : children.length === 0 ? (
                 <div className="panel">
                   <div className="muted">
-                    Пока нет добавленных детей. Добавьте ребёнка по email или reader_id.
+                    Пока нет добавленных детей. Нажмите «Добавить ребёнка» и укажите его email.
                   </div>
                 </div>
               ) : (

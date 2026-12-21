@@ -292,7 +292,7 @@ export default function TeacherDashboard() {
     const studentName = newStudentName.trim();
 
     if (!studentId) {
-      setErr("Введите email или id ученика");
+      setErr("Введите email ученика");
       return;
     }
 
@@ -424,7 +424,7 @@ export default function TeacherDashboard() {
               <div>
                 <div className="h1">Кабинет учителя</div>
                 <div className="muted">
-                  Классы, динамика развития учащихся и аналитика по группе.
+                  Классы, прогресс учеников и рекомендации по работе с группой.
                 </div>
               </div>
             </div>
@@ -557,7 +557,7 @@ export default function TeacherDashboard() {
                   >
                     <thead>
                       <tr>
-                        <th style={thStyle}>ID</th>
+                        <th style={thStyle}>№</th>
                         <th style={thStyle}>Название</th>
                         <th style={thStyle}>Учеников</th>
                         <th style={thStyle}>Создан</th>
@@ -724,7 +724,7 @@ export default function TeacherDashboard() {
 
                 <div className="formGrid">
                   <label className="field">
-                    <span>Email / ID ученика</span>
+                    <span>Email ученика</span>
                     <input
                       value={newStudentId}
                       onChange={(e) => setNewStudentId(e.target.value)}
@@ -789,7 +789,7 @@ export default function TeacherDashboard() {
                       <thead>
                         <tr>
                           <th style={thStyle}>Ученик</th>
-                          <th style={thStyle}>ID / Email</th>
+                          <th style={thStyle}>Email</th>
                           <th style={thStyle}>Анкеты</th>
                           <th style={thStyle}>Тексты</th>
                           <th style={thStyle}>Последняя активность</th>

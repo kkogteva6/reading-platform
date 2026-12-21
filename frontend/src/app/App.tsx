@@ -62,25 +62,28 @@ function Home() {
   return (
     <div className="container">
       <div className="card">
-        <BrandHeader title="Платформа развивающего чтения" />
+        <BrandHeader
+          title="ReadingPlatform"
+          subtitle="Персональные рекомендации для осознанного и развивающего чтения."
+        />
 
         <div className="content">
-          <div className="panel">
-            <div className="panelTitle">Старт</div>
+          <div className="panel homePanel">
+            <div className="panelTitle">Начать работу</div>
 
             <div className="actions">
               <Link className="btn btnPrimary" to="/login">
                 <span className="btnText">
-                  <span className="btnLabel">Вход</span>
-                  <span className="btnHint">Если аккаунт уже создан</span>
+                  <span className="btnLabel">Войти</span>
+                  <span className="btnHint">Открыть свой кабинет</span>
                 </span>
                 <span className="arrow">→</span>
               </Link>
 
               <Link className="btn" to="/register">
                 <span className="btnText">
-                  <span className="btnLabel">Регистрация</span>
-                  <span className="btnHint">Создать профиль и выбрать роль</span>
+                  <span className="btnLabel">Создать аккаунт</span>
+                  <span className="btnHint">Зарегистрироваться в системе</span>
                 </span>
                 <span className="arrow">→</span>
               </Link>
@@ -126,10 +129,10 @@ function Login() {
   return (
     <div className="container">
       <div className="card">
-        <BrandHeader title="Вход" subtitle="Выберите роль и войдите в систему." />
+        <BrandHeader title="Вход" subtitle="Выберите свою роль и введите данные аккаунта." />
 
         <div className="content">
-          <div className="panel" style={{ maxWidth: 680 }}>
+          <div className="panel authPanel">
             <div className="panelTitle">Роль</div>
 
             <div className="roleGrid">
@@ -235,10 +238,10 @@ function Register() {
   return (
     <div className="container">
       <div className="card">
-        <BrandHeader title="Регистрация" subtitle="Создайте профиль и выберите роль для доступа к кабинету." />
+        <BrandHeader title="Регистрация" subtitle="Создайте аккаунт и выберите свою роль в системе." />
 
         <div className="content">
-          <div className="panel" style={{ maxWidth: 680 }}>
+          <div className="panel authPanel">
             <div className="panelTitle">Роль</div>
 
             <div className="roleGrid">

@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { clearUser, getUser } from "../../auth";
 import {
@@ -677,7 +677,7 @@ export default function StudentDashboard() {
             <div>
               <div className="h1">Кабинет ученика</div>
               <div className="muted">
-                {readerId || "—"} • возрастная группа: <b>{age}</b>
+                Персональные рекомендации и развитие читательского профиля • <b>{age}</b>
               </div>
             </div>
             <button className="btn" onClick={onLogout}>
@@ -685,21 +685,21 @@ export default function StudentDashboard() {
             </button>
           </div>
 
-          <div className="tabsRow">
-            <button className={`tabBtn ${tab === "account" ? "tabBtnActive" : ""}`} onClick={() => setTab("account")}>
-              Мой профиль
+          <div className="tabsRow" aria-label="Основные разделы кабинета">
+            <button className={`tabBtn ${tab === "results" ? "tabBtnActive" : ""}`} onClick={() => setTab("results")}>
+              Рекомендации
             </button>
             <button className={`tabBtn ${tab === "texts" ? "tabBtnActive" : ""}`} onClick={() => setTab("texts")}>
-              Тексты пользователя
+              Добавить текст
             </button>
             <button className={`tabBtn ${tab === "test" ? "tabBtnActive" : ""}`} onClick={() => setTab("test")}>
-              Тестирование
-            </button>
-            <button className={`tabBtn ${tab === "results" ? "tabBtnActive" : ""}`} onClick={() => setTab("results")}>
-              Итоги и рекомендации
+              Анкета
             </button>
             <button className={`tabBtn ${tab === "read" ? "tabBtnActive" : ""}`} onClick={() => setTab("read")}>
-              Прочитанные книги
+              Мои книги
+            </button>
+            <button className={`tabBtn ${tab === "account" ? "tabBtnActive" : ""}`} onClick={() => setTab("account")}>
+              Профиль
             </button>
           </div>
 
@@ -712,7 +712,7 @@ export default function StudentDashboard() {
                 {accountMsg && <div className="note">{accountMsg}</div>}
 
                 <div style={{ marginTop: 12 }}>
-                  <label className="label">Ссылка на фото профиля</label>
+                  <label className="label">Фото профиля (ссылка)</label>
                   <input
                     className="input"
                     value={accountForm.avatar_url}
@@ -748,7 +748,7 @@ export default function StudentDashboard() {
                 </div>
 
                 <div style={{ marginTop: 12 }}>
-                  <label className="label">Возрастная группа чтения</label>
+                  <label className="label">Возрастная группа</label>
                   <select
                     className="input"
                     value={accountForm.reading_age}
@@ -796,7 +796,7 @@ export default function StudentDashboard() {
               </div>
 
               <div className="panel">
-                <div className="panelTitle">Моя карточка</div>
+                <div className="panelTitle">Кратко обо мне</div>
 
                 <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 14 }}>
                   {accountForm.avatar_url ? (
@@ -835,7 +835,7 @@ export default function StudentDashboard() {
                       {accountForm.full_name || "Без имени"}
                     </div>
                     <div className="muted">{account?.email || "—"}</div>
-                    <div className="muted">Роль: <b>{account?.role || "student"}</b></div>
+                    <div className="muted">Роль: <b>Ученик</b></div>
                   </div>
                 </div>
 
@@ -843,10 +843,10 @@ export default function StudentDashboard() {
                   <div>Город: <b>{accountForm.city || "—"}</b></div>
                   <div>Школа / группа: <b>{accountForm.school || "—"}</b></div>
                   <div>Класс / курс: <b>{accountForm.class_name || "—"}</b></div>
-                  <div>Возрастная группа чтения: <b>{accountForm.reading_age || profile?.age || "16+"}</b></div>
+                  <div>Возрастная группа: <b>{accountForm.reading_age || profile?.age || "16+"}</b></div>
                 </div>
 
-                <div className="subTitle" style={{ marginTop: 14 }}>Краткая статистика</div>
+                <div className="subTitle" style={{ marginTop: 14 }}>Активность</div>
                 <div className="chips">
                   <span className="chip">Тестов: {meta?.test_count ?? 0}</span>
                   <span className="chip">Текстов: {meta?.text_count ?? 0}</span>
@@ -859,9 +859,9 @@ export default function StudentDashboard() {
           {tab === "texts" && (
             <div className="grid2">
               <div className="panel">
-                <div className="panelTitle">Добавить текст (сочинение/эссе)</div>
+                <div className="panelTitle">Добавить текст</div>
                 <div className="muted" style={{ marginTop: 6 }}>
-                  Можно вставить фрагмент текста. Анализ обновит профиль ценностных тем.
+                  Добавьте сочинение, эссе, отзыв или размышление. После анализа рекомендации станут точнее.
                 </div>
 
                 <div style={{ marginTop: 12 }}>
@@ -906,7 +906,7 @@ export default function StudentDashboard() {
               </div>
 
               <div className="panel">
-                <div className="panelTitle">Мои тексты</div>
+                <div className="panelTitle">Сохранённые тексты</div>
 
                 {userTexts.length === 0 ? (
                   <div className="muted" style={{ marginTop: 8 }}>
@@ -946,7 +946,7 @@ export default function StudentDashboard() {
           {tab === "results" && (
             <div className="gridResults">
               <div className="panel">
-                <div className="panelTitle">Профиль, темы роста и история</div>
+                <div className="panelTitle">Мой читательский профиль</div>
 
                 {profileLoading && <div className="muted">Загрузка профиля…</div>}
                 {profileErr && <div className="error">{profileErr}</div>}
@@ -1017,12 +1017,12 @@ export default function StudentDashboard() {
                 </div>
 
                 <details className="deepDetails">
-                  <summary className="deepSummary">Подробная аналитика</summary>
+                  <summary className="deepSummary">Посмотреть подробную аналитику</summary>
                   <div className="deepHint">
                     Здесь можно посмотреть подробные данные профиля, динамику после чтения и историю изменений.
                   </div>
 
-                <div className="subTitle">Текущие концепты (топ)</div>
+                <div className="subTitle">Главные темы профиля</div>
                 <div className="chips">
                   {top.length === 0 ? (
                     <span className="muted">Профиль ещё не сформирован</span>
@@ -1092,7 +1092,7 @@ export default function StudentDashboard() {
                 </div>
 
                 <div className="subTitle" style={{ marginTop: 14 }}>
-                  Карта моих ценностей
+                  Карта смысловых тем
                 </div>
 
                 <ConceptMap items={conceptMapItems} />
@@ -1408,7 +1408,7 @@ export default function StudentDashboard() {
               {openedReadBook.impression_text || "Впечатления не добавлены."}
             </div>
 
-            <div className="subTitle" style={{ marginTop: 12 }}>Концепты книги / отзыва</div>
+            <div className="subTitle" style={{ marginTop: 12 }}>Темы книги и отзыва</div>
             <div className="chips">
               {topConcepts(openedReadBook.concepts, 8).length === 0 ? (
                 <span className="muted">Нет данных</span>
@@ -1498,7 +1498,7 @@ export default function StudentDashboard() {
               </div>
             </div>
 
-            <div className="subTitle" style={{ marginTop: 14 }}>Концепты книги</div>
+            <div className="subTitle" style={{ marginTop: 14 }}>Основные темы книги</div>
             <div className="chips">
               {topConcepts(openedBook.work.concepts, 8).length === 0 ? (
                 <span className="muted">Нет данных</span>
@@ -1743,7 +1743,7 @@ function RecommendationCard({
             Подробнее
           </button>
           <button className="primaryBtn" type="button" onClick={onMarkRead}>
-            Прочитано
+            Я прочитал(а)
           </button>
         </div>
       </div>
@@ -1786,7 +1786,7 @@ function ConceptMap({
 
   return (
     <div className="conceptMapWrap">
-      <svg viewBox="0 0 420 420" className="conceptMapSvg" role="img" aria-label="Карта ценностей">
+      <svg viewBox="0 0 420 420" className="conceptMapSvg" role="img" aria-label="Карта смысловых тем">
         {nodes.map((n) => (
           <line
             key={`line-${n.concept}`}
